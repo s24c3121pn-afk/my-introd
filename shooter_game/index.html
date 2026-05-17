@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Shooter Survivor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- HUD (Heads Up Display) -->
+        <div id="hud">
+            <div class="stats">
+                <div>Level: <span id="level-display">1</span></div>
+                <div>Score: <span id="score-display">0</span></div>
+            </div>
+            
+            <div class="bars">
+                <div class="bar-container hp-container">
+                    <div id="hp-bar" class="bar hp-fill"></div>
+                    <span class="bar-text" id="hp-text">100/100</span>
+                </div>
+                <div class="bar-container xp-container">
+                    <div id="xp-bar" class="bar xp-fill"></div>
+                    <span class="bar-text" id="xp-text">0/10</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level Up Modal -->
+        <div id="level-up-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>LEVEL UP!</h2>
+                <p>Choose your upgrade:</p>
+                <div id="upgrades-container" class="upgrades-grid">
+                    <!-- Upgrades will be injected here via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>GAME OVER</h2>
+                <p>Final Score: <span id="final-score">0</span></p>
+                <p>Level Reached: <span id="final-level">1</span></p>
+                
+                <div id="name-input-section" class="name-input-section hidden">
+                    <p class="new-record-text">🏆 New Top 5 Record!</p>
+                    <input type="text" id="player-name-input" placeholder="Enter your name" maxlength="10">
+                    <button id="save-score-btn" class="btn">Save Score</button>
+                </div>
+
+                <div class="button-group">
+                    <button id="restart-btn" class="btn">Play Again</button>
+                    <button id="gameover-home-btn" class="btn secondary">Home</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pause Modal -->
+        <div id="pause-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>PAUSED</h2>
+                <div class="button-group-vertical">
+                    <button id="resume-btn" class="btn">Resume</button>
+                    <button id="pause-restart-btn" class="btn">Restart</button>
+                    <button id="pause-home-btn" class="btn secondary">Return to Home</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Collection Modal -->
+        <div id="collection-modal" class="modal hidden">
+            <div class="modal-content collection-content">
+                <h2>TREASURE COLLECTION</h2>
+                <p>Collect items in game. Save them by reaching 10,000 score!</p>
+                <div id="collection-grid" class="collection-grid">
+                    <!-- Items will be injected here via JS -->
+                </div>
+                <button id="close-collection-btn" class="btn secondary" style="margin-top: 20px;">Back</button>
+            </div>
+        </div>
+        
+        <!-- Start Screen Modal (Home) -->
+        <div id="start-modal" class="modal">
+            <div class="modal-content">
+                <h2>NEO SURVIVOR</h2>
+                <p>WASD or Arrow Keys to move.<br>Mouse to aim. Auto-fire.<br>Press ESC to Pause.</p>
+                <div class="button-group-vertical">
+                    <button id="start-btn" class="btn">Start Mission</button>
+                    <button id="collection-btn" class="btn secondary">View Collection</button>
+                    <button id="leaderboard-btn" class="btn secondary">Leaderboard</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Modal -->
+        <div id="leaderboard-modal" class="modal hidden">
+            <div class="modal-content collection-content">
+                <h2>🏆 TOP 5 SCORES</h2>
+                <div id="leaderboard-list" class="leaderboard-list">
+                    <!-- Leaderboard entries injected via JS -->
+                </div>
+                <button id="close-leaderboard-btn" class="btn secondary" style="margin-top: 20px;">Back</button>
+            </div>
+        </div>
+        
+        <!-- Toast Notification -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
