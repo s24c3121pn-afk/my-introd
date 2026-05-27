@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>栄養・家計の味方 | AI & Budget Chef</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti for fun effects -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation (Desktop) / Bottom Nav (Mobile) -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <span class="logo-icon">🍳</span>
+                <h1 class="logo-text">マネぷれ</h1>
+                <span class="logo-subtext">AI & Budget Chef</span>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#dashboard" class="nav-item active" data-target="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>ダッシュボード</span>
+                </a>
+                <a href="#menu-generator" class="nav-item" data-target="menu-generator">
+                    <i data-lucide="sparkles"></i>
+                    <span>AI献立思考</span>
+                </a>
+                <a href="#ledger" class="nav-item" data-target="ledger">
+                    <i data-lucide="wallet"></i>
+                    <span>節約家計簿</span>
+                </a>
+                <a href="#analysis" class="nav-item" data-target="analysis">
+                    <i data-lucide="bar-chart-3"></i>
+                    <span>需要分析(デモ)</span>
+                </a>
+                <a href="#guide" class="nav-item" data-target="guide">
+                    <i data-lucide="help-circle"></i>
+                    <span>使い方ガイド</span>
+                </a>
+            </nav>
+
+            <div class="user-profile-widget" onclick="openProfileModal()">
+                <div class="avatar">🎓</div>
+                <div class="user-info">
+                    <div class="user-name" id="widget-user-name">クテくん</div>
+                    <div class="badge-tag" id="widget-user-badge">🌱 もやし初心者</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <h2 id="section-title">マイダッシュボード</h2>
+                <div class="header-actions">
+                    <button class="btn btn-secondary-outline" onclick="openFridgeModal()">
+                        <i data-lucide="container"></i>
+                        <span>冷蔵庫の中身 (<span id="fridge-count">0</span>)</span>
+                    </button>
+                    <div class="current-date" id="header-date">2026年5月27日(水)</div>
+                </div>
+            </header>
+
+            <div class="content-scroll-container">
+                <!-- ================= DASHBOARD SECTION ================= -->
+                <section id="dashboard" class="tab-content active">
+                    <div class="hero-card">
+                        <div class="hero-text">
+                            <h3>こんにちは、<span id="welcome-name">クテくん</span>！</h3>
+                            <p>今日の節約とお勧め栄養バランスをAIシェフがサポートします！</p>
+                            <div class="level-status">
+                                <span>現在の称号：</span>
+                                <strong id="current-badge-text">🌱 もやし初心者</strong>
+                            </div>
+                            <div class="badge-progress-container">
+                                <div class="badge-progress" id="badge-progress-bar" style="width: 25%"></div>
+                            </div>
+                            <span class="progress-subtext" id="badge-progress-text">次の称号「🌾 自炊の第一歩」まであと3回の記録</span>
+                        </div>
+                        <div class="hero-image-wrapper">
+                            <img src="assets/hero_image.png" alt="Happy Chef Illustration" class="hero-illustration">
+                        </div>
+                    </div>
+
+                    <div class="grid-layout cols-3">
+                        <!-- Budget Meter -->
+                        <div class="card glass-card span-2">
+                            <div class="card-header">
+                                <h4>💰 今月の食費予算メーター</h4>
+                                <span class="badge badge-accent" id="budget-status-label">順調！</span>
+                            </div>
+                            <div class="budget-meter-container">
+                                <div class="meter-text">
+                                    <div>
+                                        <span class="label">使った額</span>
+                                        <span class="value" id="spent-budget">¥12,450</span>
+                                    </div>
+                                    <div>
+                                        <span class="label">今月の目標</span>
+                                        <span class="value budget-max" id="max-budget">¥30,000</span>
+                                    </div>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill" id="budget-fill-bar" style="width: 41.5%;"></div>
+                                </div>
+                                <div class="meter-footer">
+                                    <span id="budget-remaining-text">残額: ¥17,550 (1日あたり約 ¥4,387 使えます)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Badge Board -->
+                        <div class="card glass-card">
+                            <div class="card-header">
+                                <h4>🏆 獲得した称号</h4>
+                            </div>
+                            <div class="badges-grid" id="badges-container">
+                                <!-- JSで動的生成 -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-layout cols-2 margin-top">
+                        <!-- Today's Meal Recommendation -->
+                        <div class="card glass-card">
+                            <div class="card-header">
+                                <h4>🍴 本日のおすすめAI献立</h4>
+                                <button class="btn btn-small btn-primary" onclick="switchTab('menu-generator')">
+                                    <i data-lucide="sparkles"></i> 提案を増やす
+                                </button>
+                            </div>
+                            <div class="recommended-menu-box" id="today-recipe-box">
+                                <!-- JSで動的生成 -->
+                            </div>
+                        </div>
+
+                        <!-- Fridge Quick Look -->
+                        <div class="card glass-card">
+                            <div class="card-header">
+                                <h4>🥦 冷蔵庫の残り物リスト</h4>
+                                <button class="btn btn-small btn-secondary-outline" onclick="openFridgeModal()">
+                                    <i data-lucide="plus"></i> 追加
+                                </button>
+                            </div>
+                            <div class="fridge-list-box">
+                                <div class="fridge-tags-container" id="dashboard-fridge-tags">
+                                    <!-- JSで動的生成 -->
+                                </div>
+                                <div class="empty-state" id="fridge-empty-state">
+                                    <p>冷蔵庫は空っぽです。残り物を登録すると、優先して消費する献立をAIが考えます！</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= AI MENU GENERATOR SECTION ================= -->
+                <section id="menu-generator" class="tab-content">
+                    <div class="generator-layout">
+                        <!-- Control Panel -->
+                        <div class="card glass-card ctrl-panel">
+                            <h3>🍳 AI献立設定</h3>
+                            <p class="section-desc">あなたの今日の気分、予算、冷蔵庫の残り物に合わせて、AIが栄養満点のレシピを組み立てます！</p>
+                            
+                            <form id="generator-form" onsubmit="generateMenu(event)">
+                                <div class="form-group">
+                                    <label for="menu-budget">1食あたりの上限予算</label>
+                                    <div class="range-slider-container">
+                                        <input type="range" id="menu-budget" min="100" max="1000" step="50" value="400" oninput="updateBudgetValue(this.value)">
+                                        <span class="range-val" id="menu-budget-val">¥400 以下</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>冷蔵庫の残り物を使う</label>
+                                    <div class="checkbox-group" id="generator-fridge-options">
+                                        <!-- 冷蔵庫のアイテムがチェックボックスとして並ぶ -->
+                                    </div>
+                                    <span class="help-text">※チェックした食材を優先的に使う献立を考えます。</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="nutrition-priority">優先する栄養素</label>
+                                    <select id="nutrition-priority" class="form-control">
+                                        <option value="balanced">全体的にバランスよく</option>
+                                        <option value="protein">筋トレ・タンパク質重視 (P)</option>
+                                        <option value="vitamin">肌荒れ・野菜ビタミン重視 (V)</option>
+                                        <option value="budget">とにかく節約最優先 (B)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>アレルギー・除外食材</label>
+                                    <div class="pill-checkboxes">
+                                        <label class="pill-check"><input type="checkbox" value="卵" id="ex-egg"> <span>卵🥚</span></label>
+                                        <label class="pill-check"><input type="checkbox" value="牛乳" id="ex-milk"> <span>牛乳🥛</span></label>
+                                        <label class="pill-check"><input type="checkbox" value="小麦" id="ex-wheat"> <span>小麦🌾</span></label>
+                                        <label class="pill-check"><input type="checkbox" value="豚肉" id="ex-pork"> <span>豚肉🐷</span></label>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-block btn-large">
+                                    <i data-lucide="sparkles"></i>
+                                    <span>AIに献立を考えてもらう！</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Generated Results -->
+                        <div class="result-panel">
+                            <!-- AI Loading State -->
+                            <div id="ai-loader" class="card glass-card loader-card hidden">
+                                <div class="loader-chef-animation">
+                                    <div class="pan">
+                                        <div class="pan-handle"></div>
+                                        <div class="pan-bowl"></div>
+                                        <div class="egg"></div>
+                                    </div>
+                                </div>
+                                <h4 id="loader-fun-text">AIシェフが冷蔵庫をスキャン中... 🔍</h4>
+                                <p class="loading-sub">大学生の胃袋を満たすレシピを演算しています。</p>
+                            </div>
+
+                            <!-- Menu Output -->
+                            <div id="menu-result-container" class="hidden">
+                                <div class="result-header">
+                                    <h3>💡 AIからの提案献立</h3>
+                                    <span class="fun-feedback-bubble" id="nutrition-fun-feedback">
+                                        「炭水化物フェスティバル開催中？🎉」
+                                    </span>
+                                </div>
+                                
+                                <div class="recipe-cards-container" id="suggested-recipes-grid">
+                                    <!-- JSで動的生成 -->
+                                </div>
+
+                                <!-- Nutrition Summary -->
+                                <div class="card glass-card nutrition-card">
+                                    <div class="card-header">
+                                        <h4>📊 本日の献立の栄養充足率 (目標に対する割合)</h4>
+                                    </div>
+                                    <div class="nutrition-chart-wrapper">
+                                        <canvas id="nutritionChart"></canvas>
+                                    </div>
+                                    <div class="nutrition-legend">
+                                        <div class="legend-item"><span class="color-dot protein"></span> タンパク質: <span id="nut-p-val">100%</span></div>
+                                        <div class="legend-item"><span class="color-dot fat"></span> 脂質: <span id="nut-f-val">100%</span></div>
+                                        <div class="legend-item"><span class="color-dot carb"></span> 炭水化物: <span id="nut-c-val">100%</span></div>
+                                        <div class="legend-item"><span class="color-dot vitamin"></span> ビタミン類: <span id="nut-v-val">100%</span></div>
+                                        <div class="legend-item"><span class="color-dot cost"></span> コスパ度: <span id="nut-cos-val">100%</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Initial Empty State -->
+                            <div id="menu-empty-state" class="card glass-card empty-state-big">
+                                <div class="empty-icon">🤖💬</div>
+                                <h4>まだ献立がありません</h4>
+                                <p>左の設定パネルで条件を選んで「AIに献立を考えてもらう！」を押してください！</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= LEDGER SECTION ================= -->
+                <section id="ledger" class="tab-content">
+                    <div class="grid-layout cols-3">
+                        <!-- Quick Stats -->
+                        <div class="card glass-card stat-box">
+                            <span class="stat-label">今月の食費総額</span>
+                            <span class="stat-value" id="ledger-total-spent">¥12,450</span>
+                        </div>
+                        <div class="card glass-card stat-box">
+                            <span class="stat-label">1日平均の食費</span>
+                            <span class="stat-value" id="ledger-avg-spent">¥461</span>
+                        </div>
+                        <div class="card glass-card stat-box">
+                            <span class="stat-label">スーパー比較での節約額</span>
+                            <span class="stat-value accent" id="ledger-saved-amount">¥2,400</span>
+                        </div>
+                    </div>
+
+                    <div class="grid-layout cols-2 margin-top">
+                        <!-- Budget Calculator & Add Expense -->
+                        <div class="card glass-card">
+                            <div class="card-header">
+                                <h4>✍️ 食費の記録</h4>
+                            </div>
+                            <form id="expense-form" onsubmit="addExpense(event)">
+                                <div class="form-group">
+                                    <label for="exp-title">品目・料理名 / 食材</label>
+                                    <input type="text" id="exp-title" class="form-control" placeholder="例: カレーライス、鶏むね肉" required>
+                                </div>
+                                <div class="grid-layout cols-2" style="gap: 12px; margin-bottom: 0;">
+                                    <div class="form-group">
+                                        <label for="exp-cost">金額 (円)</label>
+                                        <input type="number" id="exp-cost" class="form-control" placeholder="金額" required min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="exp-store">購入店舗</label>
+                                        <select id="exp-store" class="form-control">
+                                            <option value="スーパーウルトラ">スーパーウルトラ（格安・遠い）</option>
+                                            <option value="ミニマート">ミニマート（近い・普通）</option>
+                                            <option value="駅前デパート">駅前デパート（高い・高品質）</option>
+                                            <option value="その他">その他・外食</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="exp-date">日付</label>
+                                    <input type="date" id="exp-date" class="form-control" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    <i data-lucide="plus-circle"></i> 記録を追加する
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Store Comparison Estimator -->
+                        <div class="card glass-card">
+                            <div class="card-header">
+                                <h4>🛒 近所スーパーの価格比較機</h4>
+                                <span class="badge badge-accent">節約シミュレータ</span>
+                            </div>
+                            <p class="section-desc">同じ食材を買う場合、スーパーによってどれくらい価格差が出るかを計算します。</p>
+                            <div class="comparison-tool">
+                                <div class="form-group">
+                                    <label for="comp-ingredient">比較したい食材</label>
+                                    <select id="comp-ingredient" class="form-control" onchange="runStoreComparison()">
+                                        <option value="chicken">鶏むね肉 (100g)</option>
+                                        <option value="egg">卵 (10個入りパック)</option>
+                                        <option value="tofu">豆腐 (1丁)</option>
+                                        <option value="moyashi">もやし (1袋)</option>
+                                        <option value="milk">牛乳 (1L)</option>
+                                    </select>
+                                </div>
+
+                                <div class="store-comparison-results" id="comparison-results">
+                                    <!-- JSで動的生成 -->
+                                </div>
+                                
+                                <div class="fun-commentary" id="comp-fun-commentary">
+                                    「スーパーウルトラで買うと、ジュース1.2本分浮くよ！🥤」
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ledger Table -->
+                    <div class="card glass-card margin-top">
+                        <div class="card-header">
+                            <h4>📋 食費の履歴</h4>
+                            <button class="btn btn-secondary-outline btn-small" onclick="clearLedgerHistory()">履歴の初期化</button>
+                        </div>
+                        <div class="table-container">
+                            <table class="ledger-table">
+                                <thead>
+                                    <tr>
+                                        <th>日付</th>
+                                        <th>品名・用途</th>
+                                        <th>店舗</th>
+                                        <th>金額</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ledger-history-tbody">
+                                    <!-- JSで動的生成 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= DEMO ANALYSIS SECTION ================= -->
+                <section id="analysis" class="tab-content">
+                    <div class="card glass-card info-banner">
+                        <div class="info-icon">💡</div>
+                        <div class="info-text">
+                            <h4>地方スーパー様向け需要データ分析デモ</h4>
+                            <p>この画面は、将来的にアプリ利用者の購買データを匿名化して集計し、地方のスーパーや農家などの供給元が<strong>「いつ、何が、いくらで求められているか」</strong>を確認できるダッシュボードのデモです。需要予測による廃棄ロス削減や、安売りの最適化に貢献します。</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-layout cols-2 margin-top">
+                        <!-- Food Demand Chart -->
+                        <div class="card glass-card">
+                            <div class="card-header">
+                                <h4>📅 曜日別の食材購買需要トレンド (集計データ)</h4>
+                            </div>
+                            <div class="chart-container-large">
+                                <canvas id="demandChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Top Selling / Highly Demanded items -->
+                        <div class="card glass-card">
+                            <div class="card-header">
+                                <h4>👑 大学生に人気の食材・需要ランキング</h4>
+                            </div>
+                            <div class="ranking-list" id="demand-ranking-list">
+                                <!-- JSで動的生成 -->
+                            </div>
+                            <div class="data-export-box">
+                                <p class="help-text">集計された需要統計データ（匿名化済み）をJSON形式でダウンロードし、外部システム等で活用できます。</p>
+                                <button class="btn btn-primary" onclick="exportDemandDataJSON()">
+                                    <i data-lucide="download"></i> 需要データ(JSON)をエクスポート
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= GUIDE SECTION ================= -->
+                <section id="guide" class="tab-content">
+                    <div class="card glass-card info-banner" style="margin-bottom: 2rem;">
+                        <div class="info-icon">📖</div>
+                        <div class="info-text">
+                            <h4>マネぷれ 使い方ガイド</h4>
+                            <p>このアプリは、食費の徹底した節約と、一人暮らしで崩れがちな栄養バランスの維持を、AIシェフが楽しくサポートするアプリです。</p>
+                        </div>
+                    </div>
+
+                    <div class="guide-steps-grid">
+                        <div class="card glass-card guide-step-card">
+                            <div class="step-badge">STEP 1</div>
+                            <h4>⚙️ 目標設定とプロフィール</h4>
+                            <p>まずは画面左下のプロフィール欄（🎓マーク）をクリックして、あなたのお名前や「今月の目標食費予算」「目標カロリー」を設定しましょう！(初期設定も可能です)</p>
+                        </div>
+
+                        <div class="card glass-card guide-step-card">
+                            <div class="step-badge">STEP 2</div>
+                            <h4>🥦 冷蔵庫の残り物登録</h4>
+                            <p>画面右上にある「冷蔵庫の中身」ボタンをクリックして、今ある食材（卵、もやし、鶏肉など）を登録しましょう。AIがそれを優先的に使った節約メニューを組み立てます。</p>
+                        </div>
+
+                        <div class="card glass-card guide-step-card">
+                            <div class="step-badge">STEP 3</div>
+                            <h4>🍳 AIに献立を提案してもらう</h4>
+                            <p>「AI献立思考」タブへ行き、1食の上限予算や冷蔵庫の残り物、重視したい栄養素を選択します。「AIに献立を考えてもらう！」を押すと、最適な3つのレシピを提案します。</p>
+                        </div>
+
+                        <div class="card glass-card guide-step-card">
+                            <div class="step-badge">STEP 4</div>
+                            <h4>🍴 作るレシピを決定し家計簿へ記録</h4>
+                            <p>提案されたレシピをタップして詳細（材料や手順、個別栄養）を確認。「この料理を作る！(家計簿に記録)」を押すと、冷蔵庫の食材が自動で1つ消費され、家計簿に食材費が自動登録されます！🎉</p>
+                        </div>
+
+                        <div class="card glass-card guide-step-card">
+                            <div class="step-badge">STEP 5</div>
+                            <h4>🛒 スーパー価格比較でさらに節約</h4>
+                            <p>「節約家計簿」タブの右側には、「スーパー価格比較機」があります。食材を選ぶと、近所のスーパーでどれくらい価格差が出るかを瞬時にシミュレーションし、お得な買い物をサポートします。</p>
+                        </div>
+
+                        <div class="card glass-card guide-step-card">
+                            <div class="step-badge">STEP 6</div>
+                            <h4>🏆 称号(バッジ)のアンロック</h4>
+                            <p>家計簿を記録したり、節約を頑張ったり、バランスの取れた食事を作ると、お遊び称号（「もやしマスター」など）が解放されます。ダッシュボードで確認してみましょう！</p>
+                        </div>
+                    </div>
+
+                    <div class="card glass-card demo-load-box margin-top">
+                        <h4>🧪 アプリの挙動をお手軽にテストしてみる</h4>
+                        <p>まだ家計簿データなどが空っぽで寂しい場合、以下のボタンを押すと「(例)」として、サンプルデータをロードしてグラフやダッシュボードの動きをすぐに見ることができます！</p>
+                        <button class="btn btn-primary" onclick="loadDemoData()">
+                            <i data-lucide="database"></i> デモ用の「(例)」データをロードする
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Fridge Edit Modal -->
+    <div id="fridge-modal" class="modal-backdrop hidden">
+        <div class="modal-card glass-modal">
+            <div class="modal-header">
+                <h3>🥦 冷蔵庫の残り物管理</h3>
+                <button class="btn-close" onclick="closeFridgeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="section-desc">現在冷蔵庫にある食材を登録しておくと、AIがそれらを優先的に使用する献立を作成します。</p>
+                
+                <form id="fridge-form" onsubmit="addFridgeItem(event)">
+                    <div class="fridge-input-row">
+                        <input type="text" id="fridge-item-name" class="form-control" placeholder="例: たまご、キャベツ、豚肉" required>
+                        <select id="fridge-item-category" class="form-control">
+                            <option value="vegetable">野菜・くだもの 🥕</option>
+                            <option value="meat">肉・魚 🥩</option>
+                            <option value="egg-milk">卵・乳製品 🥚</option>
+                            <option value="staple">豆腐・麺・主食 🍞</option>
+                            <option value="other">その他・調味料 🍯</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary">追加</button>
+                    </div>
+                </form>
+
+                <div class="modal-divider"></div>
+
+                <h4>登録中の食材</h4>
+                <div class="fridge-items-list-modal" id="modal-fridge-list">
+                    <!-- JSで動的生成 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary-outline" onclick="closeFridgeModal()">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipe-modal" class="modal-backdrop hidden">
+        <div class="modal-card glass-modal">
+            <div class="modal-header">
+                <h3 id="modal-recipe-title">料理名</h3>
+                <button class="btn-close" onclick="closeRecipeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="recipe-meta-grid">
+                    <div>⏱️ 調理時間: <strong id="modal-recipe-time">15分</strong></div>
+                    <div>💰 推定費用: <strong id="modal-recipe-cost">¥280</strong></div>
+                    <div>🔥 カロリー: <strong id="modal-recipe-calories">540 kcal</strong></div>
+                </div>
+
+                <div class="modal-divider"></div>
+
+                <h4>📊 この献立の個別栄養バランス</h4>
+                <div class="modal-recipe-nutrition-bars" id="modal-recipe-nutrition-bars">
+                    <!-- JSで動的生成 -->
+                </div>
+
+                <div class="modal-divider"></div>
+
+                <h4>📝 材料 (1人分)</h4>
+                <ul class="recipe-ingredients-list" id="modal-recipe-ingredients">
+                    <!-- JSで動的生成 -->
+                </ul>
+
+                <div class="modal-divider"></div>
+
+                <h4>👨‍🍳 作り方</h4>
+                <ol class="recipe-steps-list" id="modal-recipe-steps">
+                    <!-- JSで動的生成 -->
+                </ol>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary-outline" onclick="closeRecipeModal()">閉じる</button>
+                <button class="btn btn-primary" id="btn-cook-recipe">この料理を作る！(家計簿に記録)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile & Goal Edit Modal -->
+    <div id="profile-modal" class="modal-backdrop hidden">
+        <div class="modal-card glass-modal">
+            <div class="modal-header">
+                <h3>⚙️ プロフィール＆目標設定</h3>
+                <button class="btn-close" onclick="closeProfileModal()">&times;</button>
+            </div>
+            <form id="profile-form" onsubmit="saveProfile(event)">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="prof-name">お名前 / ニックネーム</label>
+                        <input type="text" id="prof-name" class="form-control" value="クテくん" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prof-budget">今月の食費目標予算 (円)</label>
+                        <input type="number" id="prof-budget" class="form-control" value="30000" min="5000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prof-calorie">1日の目標摂取カロリー (kcal)</label>
+                        <input type="number" id="prof-calorie" class="form-control" value="2200" min="1200" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary-outline" onclick="closeProfileModal()">キャンセル</button>
+                    <button type="submit" class="btn btn-primary">変更を保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script JS -->
+    <script src="app.js"></script>
+</body>
+</html>

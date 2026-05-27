@@ -1,0 +1,1640 @@
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES
+   ========================================================================== */
+:root {
+    /* Primary Colors */
+    --color-bg-base: #f1f5f9;
+    --color-bg-sidebar: #0f172a;
+    --color-bg-card: rgba(255, 255, 255, 0.75);
+    
+    --color-primary: #10b981;        /* Healthy Mint Green */
+    --color-primary-dark: #059669;
+    --color-primary-light: #e6fdf5;
+    
+    --color-accent: #f97316;         /* Appetite-stimulating Salmon Orange */
+    --color-accent-light: #ffedd5;
+    
+    --color-warning: #facc15;        /* Playful Yellow */
+    --color-warning-light: #fef9c3;
+    
+    --color-danger: #ef4444;         /* Alert Red */
+    --color-text-main: #1e293b;
+    --color-text-muted: #64748b;
+    --color-text-white: #ffffff;
+    
+    --color-border: rgba(226, 232, 240, 0.8);
+    --glass-blur: 16px;
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.06);
+    
+    --font-main: 'Outfit', 'M PLUS Rounded 1c', sans-serif;
+    --border-radius-lg: 24px;
+    --border-radius-md: 16px;
+    --border-radius-sm: 8px;
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Mode Tint Preference (If User Browser Prefers Dark) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg-base: #0b0f19;
+        --color-bg-card: rgba(30, 41, 59, 0.7);
+        --color-text-main: #f8fafc;
+        --color-text-muted: #94a3b8;
+        --color-border: rgba(51, 65, 85, 0.5);
+        --glass-border: rgba(255, 255, 255, 0.08);
+        --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        --color-primary-light: rgba(16, 185, 129, 0.15);
+        --color-accent-light: rgba(249, 115, 22, 0.15);
+    }
+}
+
+/* ==========================================================================
+   BASE STYLES & RESET
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-bg-base);
+    color: var(--color-text-main);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* App Wrapper Layout */
+.app-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   SIDEBAR & BOTTOM NAVIGATION
+   ========================================================================== */
+.sidebar {
+    width: 280px;
+    background-color: var(--color-bg-sidebar);
+    color: var(--color-text-white);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+    flex-shrink: 0;
+    z-index: 10;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+}
+
+.logo-area {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2.5rem;
+    padding-left: 0.5rem;
+}
+
+.logo-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    animation: bounce 2s infinite;
+}
+
+.logo-text {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    background: linear-gradient(to right, #10b981, #34d399, #f97316);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-subtext {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-grow: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    color: #94a3b8;
+    text-decoration: none;
+    border-radius: var(--border-radius-md);
+    font-weight: 700;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+}
+
+.nav-item i {
+    width: 20px;
+    height: 20px;
+}
+
+.nav-item:hover, .nav-item.active {
+    color: var(--color-text-white);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+}
+
+.user-profile-widget {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.user-profile-widget:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.avatar {
+    font-size: 1.8rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.user-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.badge-tag {
+    font-size: 0.75rem;
+    color: var(--color-warning);
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   MAIN MAIN CONTENT & HEADER
+   ========================================================================== */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100vh;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2.5rem;
+    background-color: transparent;
+    border-bottom: 1px solid var(--color-border);
+    flex-shrink: 0;
+}
+
+.top-header h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.current-date {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    background-color: var(--color-border);
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+}
+
+.content-scroll-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 2.5rem;
+    padding-bottom: 5rem;
+}
+
+/* ==========================================================================
+   GLASS CARDS & COMPONENTS
+   ========================================================================== */
+.card {
+    background: var(--color-bg-card);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--glass-border);
+    padding: 1.75rem;
+    box-shadow: var(--glass-shadow);
+    transition: var(--transition-smooth);
+}
+
+.card:hover {
+    box-shadow: 0 12px 40px rgba(31, 38, 135, 0.1);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.card-header h4 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Hero Banner Card */
+.hero-card {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+    color: var(--color-text-white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    position: relative;
+}
+
+.hero-text {
+    max-width: 60%;
+    z-index: 2;
+}
+
+.hero-text h3 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+}
+
+.hero-text p {
+    font-size: 1.05rem;
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+}
+
+.level-status {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.badge-progress-container {
+    width: 100%;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.badge-progress {
+    height: 100%;
+    background-color: var(--color-warning);
+    border-radius: 10px;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-subtext {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    display: block;
+}
+
+.hero-image-wrapper {
+    width: 320px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    right: 2rem;
+    bottom: -1rem;
+}
+
+.hero-illustration {
+    max-height: 230px;
+    object-fit: contain;
+    transform: translateY(15px);
+    transition: transform 0.5s ease;
+}
+
+.hero-card:hover .hero-illustration {
+    transform: translateY(0px) scale(1.05);
+}
+
+/* ==========================================================================
+   GRID LAYOUTS
+   ========================================================================== */
+.grid-layout {
+    display: grid;
+    gap: 1.75rem;
+}
+
+.cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.span-2 {
+    grid-column: span 2;
+}
+
+.margin-top {
+    margin-top: 1.75rem;
+}
+
+/* ==========================================================================
+   BUDGET METER & STATS
+   ========================================================================== */
+.budget-meter-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.meter-text {
+    display: flex;
+    justify-content: space-between;
+}
+
+.meter-text > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.meter-text .label {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    font-weight: 700;
+}
+
+.meter-text .value {
+    font-size: 1.8rem;
+    font-weight: 900;
+}
+
+.meter-text .budget-max {
+    color: var(--color-text-muted);
+    opacity: 0.8;
+}
+
+.progress-track {
+    width: 100%;
+    height: 20px;
+    background-color: var(--color-bg-base);
+    border-radius: 30px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--color-primary), #34d399);
+    border-radius: 30px;
+    transition: width 1s ease-out;
+}
+
+/* Over-budget alert styling */
+.progress-fill.danger {
+    background: linear-gradient(to right, var(--color-danger), #f87171);
+}
+
+.meter-footer {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+}
+
+.badge {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+.badge-accent {
+    background-color: var(--color-accent-light);
+    color: var(--color-accent);
+}
+
+.badge-primary {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.badge-danger {
+    background-color: #fee2e2;
+    color: var(--color-danger);
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    justify-content: center;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    font-weight: 700;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 900;
+}
+
+.stat-value.accent {
+    color: var(--color-accent);
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius-md);
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition-smooth);
+    font-family: var(--font-main);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-white);
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.25);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+}
+
+.btn-secondary-outline {
+    background-color: transparent;
+    color: var(--color-text-main);
+    border: 2px solid var(--color-border);
+}
+
+.btn-secondary-outline:hover {
+    background-color: var(--color-border);
+    transform: translateY(-2px);
+}
+
+.btn-small {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    border-radius: var(--border-radius-sm);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-large {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   BADGES & REFRIGERATOR ON DASHBOARD
+   ========================================================================== */
+.badges-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.badge-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.75rem 0.5rem;
+    background-color: var(--color-bg-base);
+    border-radius: var(--border-radius-md);
+    text-align: center;
+    border: 1px solid transparent;
+    transition: var(--transition-smooth);
+}
+
+.badge-item.locked {
+    opacity: 0.4;
+    filter: grayscale(1);
+}
+
+.badge-item:not(.locked):hover {
+    transform: scale(1.1) rotate(3deg);
+    border-color: var(--color-warning);
+    box-shadow: 0 4px 12px rgba(250, 204, 21, 0.2);
+}
+
+.badge-icon-3d {
+    font-size: 2rem;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+.badge-name {
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.fridge-list-box {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 150px;
+}
+
+.fridge-tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.fridge-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.8rem;
+    background-color: var(--color-primary-light);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+}
+
+.fridge-tag.meat {
+    background-color: #fee2e2;
+    color: var(--color-danger);
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+.fridge-tag.vegetable {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+}
+
+.fridge-tag.egg-milk {
+    background-color: var(--color-warning-light);
+    color: #a16207;
+    border-color: rgba(250, 204, 21, 0.2);
+}
+
+.fridge-tag.staple {
+    background-color: #f3e8ff;
+    color: #7e22ce;
+    border-color: rgba(168, 85, 247, 0.2);
+}
+
+.empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    padding: 2rem;
+}
+
+/* ==========================================================================
+   AI MENU GENERATOR LAYOUT
+   ========================================================================== */
+.generator-layout {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.ctrl-panel {
+    position: sticky;
+    top: 0;
+}
+
+.section-desc {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: var(--border-radius-md);
+    border: 2px solid var(--color-border);
+    background-color: var(--color-bg-base);
+    color: var(--color-text-main);
+    font-family: var(--font-main);
+    font-weight: 600;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+.form-control:focus {
+    border-color: var(--color-primary);
+    background-color: var(--color-text-white);
+}
+
+/* Range Slider */
+.range-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.range-slider-container input[type="range"] {
+    flex-grow: 1;
+    accent-color: var(--color-primary);
+}
+
+.range-val {
+    font-weight: 800;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+}
+
+/* Pill Checkboxes */
+.pill-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.pill-check {
+    cursor: pointer;
+}
+
+.pill-check input {
+    display: none;
+}
+
+.pill-check span {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    border: 2px solid var(--color-border);
+    background-color: transparent;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: var(--transition-smooth);
+}
+
+.pill-check input:checked + span {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-light);
+    color: var(--color-accent);
+    transform: translateY(-1px);
+}
+
+/* Checkbox group inside form */
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 120px;
+    overflow-y: auto;
+    border: 1px solid var(--color-border);
+    padding: 0.5rem;
+    border-radius: var(--border-radius-sm);
+    background-color: var(--color-bg-base);
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.help-text {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    display: block;
+    margin-top: 0.25rem;
+}
+
+/* Loading Animation Chef */
+.loader-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    text-align: center;
+    min-height: 400px;
+}
+
+.loader-chef-animation {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.pan {
+    width: 80px;
+    height: 80px;
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+}
+
+.pan-bowl {
+    width: 60px;
+    height: 15px;
+    background-color: #334155;
+    border-radius: 0 0 15px 15px;
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+}
+
+.pan-handle {
+    width: 40px;
+    height: 6px;
+    background-color: #475569;
+    border-radius: 3px;
+    position: absolute;
+    bottom: 18px;
+    left: 55px;
+    transform: rotate(-10deg);
+}
+
+.egg {
+    width: 20px;
+    height: 15px;
+    background-color: #ffffff;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    animation: egg-flip 1.8s infinite ease-in-out;
+}
+
+.egg::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background-color: #f59e0b;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    left: 6px;
+}
+
+@keyframes egg-flip {
+    0% { transform: translateY(0) scale(1) rotate(0deg); }
+    30% { transform: translateY(-50px) scale(0.9) rotate(180deg); }
+    60% { transform: translateY(0) scale(1) rotate(360deg); }
+    100% { transform: translateY(0) scale(1) rotate(360deg); }
+}
+
+#loader-fun-text {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.loading-sub {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+/* Recipe Cards Output styling */
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.fun-feedback-bubble {
+    background-color: var(--color-accent-light);
+    color: var(--color-accent);
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius-md) var(--border-radius-md) 0 var(--border-radius-md);
+    font-size: 0.85rem;
+    font-weight: 800;
+    box-shadow: 0 4px 10px rgba(249, 115, 22, 0.1);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.recipe-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.recipe-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-card);
+    border-radius: var(--border-radius-md);
+    padding: 1.25rem;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-primary);
+}
+
+.recipe-card.used-fridge {
+    border-color: rgba(16, 185, 129, 0.4);
+    background: linear-gradient(to bottom, var(--color-primary-light), var(--color-bg-card));
+}
+
+.fridge-used-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+.recipe-title {
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.recipe-tag-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+}
+
+.recipe-meta-row {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    font-weight: 700;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--color-border);
+}
+
+.nutrition-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.nutrition-chart-wrapper {
+    position: relative;
+    height: 220px;
+    width: 100%;
+}
+
+.nutrition-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.color-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.color-dot.protein { background-color: rgba(75, 192, 192, 0.8); }
+.color-dot.fat { background-color: rgba(255, 99, 132, 0.8); }
+.color-dot.carb { background-color: rgba(255, 206, 86, 0.8); }
+.color-dot.vitamin { background-color: rgba(153, 102, 255, 0.8); }
+.color-dot.cost { background-color: rgba(249, 115, 22, 0.8); }
+
+.empty-state-big {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 2rem;
+    text-align: center;
+    color: var(--color-text-muted);
+    min-height: 400px;
+}
+
+.empty-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    animation: pulse 2s infinite;
+}
+
+/* ==========================================================================
+   LEDGER SECTION STYLES
+   ========================================================================== */
+.comparison-tool {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.store-comparison-results {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.store-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: var(--border-radius-md);
+    background-color: var(--color-bg-base);
+    border: 1px solid var(--color-border);
+}
+
+.store-row.cheapest {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+.store-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.store-price {
+    font-weight: 900;
+    font-size: 1.1rem;
+}
+
+.store-price .unit {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+}
+
+.fun-commentary {
+    background-color: var(--color-warning-light);
+    color: #a16207;
+    padding: 0.75rem 1rem;
+    border-radius: var(--border-radius-md);
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-align: center;
+    border: 1px dashed rgba(250, 204, 21, 0.4);
+}
+
+/* Ledger History Table */
+.table-container {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.ledger-table th, .ledger-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.ledger-table th {
+    font-weight: 800;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.ledger-table td {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.ledger-table tr:hover {
+    background-color: rgba(255,255,255,0.03);
+}
+
+.btn-delete {
+    background: transparent;
+    border: none;
+    color: var(--color-danger);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0.25rem;
+    border-radius: 5px;
+    transition: var(--transition-smooth);
+}
+
+.btn-delete:hover {
+    background-color: #fee2e2;
+}
+
+/* ==========================================================================
+   DEMO ANALYSIS STYLES
+   ========================================================================== */
+.info-banner {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    background-color: var(--color-primary-light) !important;
+    border: 1px solid rgba(16, 185, 129, 0.2) !important;
+}
+
+.info-icon {
+    font-size: 1.8rem;
+}
+
+.info-text h4 {
+    font-weight: 800;
+    color: var(--color-primary-dark);
+    margin-bottom: 0.25rem;
+}
+
+.info-text p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.chart-container-large {
+    position: relative;
+    height: 320px;
+    width: 100%;
+}
+
+.ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.ranking-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-bg-base);
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--color-border);
+}
+
+.rank-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.rank-number {
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--color-accent);
+}
+
+.rank-name {
+    font-weight: 700;
+}
+
+.rank-stat {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--color-text-muted);
+}
+
+.data-export-box {
+    padding-top: 1.5rem;
+    border-top: 1px dashed var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* ==========================================================================
+   MODAL DIALOG STYLES
+   ========================================================================== */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 1;
+    transition: var(--transition-smooth);
+}
+
+.modal-backdrop.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg-card);
+    backdrop-filter: blur(var(--glass-blur));
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    animation: scale-up 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-backdrop.hidden .modal-card {
+    transform: scale(0.9);
+}
+
+@keyframes scale-up {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.modal-header h3 {
+    font-size: 1.25rem;
+    font-weight: 850;
+}
+
+.btn-close {
+    background: transparent;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--color-text-muted);
+}
+
+.modal-body {
+    padding: 1.5rem;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid var(--color-border);
+    background-color: rgba(0,0,0,0.02);
+}
+
+.modal-divider {
+    height: 1px;
+    background-color: var(--color-border);
+    margin: 1.5rem 0;
+}
+
+/* Fridge Modal Specifics */
+.fridge-input-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.fridge-input-row input {
+    flex-grow: 2;
+}
+
+.fridge-input-row select {
+    flex-grow: 1;
+}
+
+.fridge-items-list-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 250px;
+    overflow-y: auto;
+    padding: 0.25rem;
+}
+
+.fridge-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 1rem;
+    background-color: var(--color-bg-base);
+    border-radius: var(--border-radius-md);
+    font-weight: 600;
+}
+
+/* Recipe Detail Modal Specifics */
+.recipe-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    gap: 1rem;
+}
+
+.recipe-meta-grid div {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    font-weight: 700;
+}
+
+.recipe-meta-grid strong {
+    display: block;
+    font-size: 1.2rem;
+    color: var(--color-text-main);
+    font-weight: 850;
+    margin-top: 4px;
+}
+
+.recipe-ingredients-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.recipe-ingredients-list li {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed var(--color-border);
+    font-weight: 600;
+}
+
+.recipe-steps-list {
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.recipe-steps-list li {
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   GLOBAL UTILITIES & KEYFRAMES
+   ========================================================================== */
+.hidden {
+    display: none !important;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MOBILE ADAPTATION)
+   ========================================================================== */
+@media (max-width: 900px) {
+    .app-container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        height: 70px;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .logo-area {
+        display: none; /* Hide logo on mobile bottom bar */
+    }
+    
+    .nav-links {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-around;
+        gap: 0;
+    }
+    
+    .nav-item {
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 0.5rem;
+        font-size: 0.7rem;
+        border-radius: var(--border-radius-sm);
+    }
+    
+    .nav-item i {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .nav-item.active {
+        box-shadow: none;
+        background: transparent;
+        color: var(--color-primary);
+    }
+    
+    .user-profile-widget {
+        display: none; /* Hide widget on mobile bottom bar */
+    }
+    
+    .main-content {
+        height: calc(100vh - 70px);
+        margin-bottom: 70px;
+    }
+    
+    .content-scroll-container {
+        padding: 1.25rem;
+    }
+    
+    .hero-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.5rem;
+    }
+    
+    .hero-text {
+        max-width: 100%;
+    }
+    
+    .hero-image-wrapper {
+        display: none; /* Hide large illustration on mobile cards to save space */
+    }
+    
+    .generator-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .grid-layout.cols-3, .grid-layout.cols-2 {
+        grid-template-columns: 1fr;
+    }
+    
+    .span-2 {
+        grid-column: span 1;
+    }
+}
+
+/* ==========================================================================
+   IMPROVED INPUT ACCESSIBILITY (TEXT VISIBILITY ON INPUT)
+   ========================================================================== */
+.form-control {
+    color: var(--color-text-main) !important;
+}
+
+.form-control:focus {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-color: var(--color-primary) !important;
+}
+
+/* Fix autofill input text styling */
+.form-control:-webkit-autofill,
+.form-control:-webkit-autofill:hover, 
+.form-control:-webkit-autofill:focus,
+.form-control:-webkit-autofill:active {
+    -webkit-text-fill-color: #000000 !important;
+    -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ==========================================================================
+   INDIVIDUAL RECIPE NUTRITION STYLES
+   ========================================================================== */
+.recipe-nutrition-tags {
+    display: flex;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.nut-tag {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.nut-tag.p { background-color: rgba(75, 192, 192, 0.15); color: #0f766e; }
+.nut-tag.f { background-color: rgba(255, 99, 132, 0.15); color: #be123c; }
+.nut-tag.c { background-color: rgba(255, 206, 86, 0.15); color: #b45309; }
+.nut-tag.v { background-color: rgba(153, 102, 255, 0.15); color: #6d28d9; }
+.nut-tag.cos { background-color: rgba(249, 115, 22, 0.15); color: #c2410c; }
+
+/* Modal Individual Nutrition */
+.modal-recipe-nutrition-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.nut-bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.nut-bar-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.nut-bar-track {
+    width: 100%;
+    height: 10px;
+    background-color: var(--color-bg-base);
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+}
+
+.nut-bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.8s ease-out;
+}
+
+.nut-bar-fill.p { background: linear-gradient(to right, #2dd4bf, #0d9488); }
+.nut-bar-fill.f { background: linear-gradient(to right, #fda4af, #f43f5e); }
+.nut-bar-fill.c { background: linear-gradient(to right, #fef08a, #eab308); }
+.nut-bar-fill.v { background: linear-gradient(to right, #c084fc, #9333ea); }
+.nut-bar-fill.cos { background: linear-gradient(to right, #ffedd5, #f97316); }
+
+/* ==========================================================================
+   GUIDE SECTION STYLES
+   ========================================================================== */
+.guide-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.guide-step-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-left: 5px solid var(--color-primary) !important;
+}
+
+.step-badge {
+    align-self: flex-start;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    font-size: 0.75rem;
+    font-weight: 900;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+}
+
+.demo-load-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border: 2px dashed var(--color-primary) !important;
+    background-color: var(--color-primary-light) !important;
+    text-align: center;
+    align-items: center;
+    padding: 2.5rem !important;
+}
+
